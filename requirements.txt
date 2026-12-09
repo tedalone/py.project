@@ -1,0 +1,2 @@
+# Uses only Python standard-library modules; no pip installation is required.
+# Python 3.10 or newer is recommended.
