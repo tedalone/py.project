@@ -1,21 +1,18 @@
+
 # Bank Management System
 
-An educational Python Advanced Programming project demonstrating validation,
-custom exception handling, SQLite database operations, Tkinter GUI, automated
-testing, and multithreading.
+An educational Python Advanced Programming project demonstrating input validation, custom exception handling, SQLite database operations, Tkinter GUI development, automated testing, and multithreading.
 
-> **Important:** This is a classroom simulation. It does not connect to a real
-> bank, process real payments, or store real financial information. Use sample
-> data only.
+> **Important:** This is a classroom simulation. It does not connect to a real bank, process real payments, or store real financial information. Use sample data only.
 
 ## 1. Requirements
 
 - Python 3.10 or newer
-- Tkinter (usually included with standard Python installations)
+- Tkinter (usually included with Python)
 - SQLite (included with Python)
-- No third-party packages are required.
+- No third-party packages are required unless listed in requirements.txt.
 
-## 2. Project structure
+## 2. Project Structure
 
 ```text
 Bank_Management_System/
@@ -35,78 +32,114 @@ Bank_Management_System/
 └── README.md
 ```
 
-## 3. Run the application
+## 3. Run the Application
 
-Open a terminal in this folder:
+Open PowerShell in the project directory.
 
-```bash
-python main.py
+Install dependencies:
+
+```powershell
+py -m pip install -r requirements.txt
 ```
 
-Register a customer, log in, create an account using a unique 10-digit number,
-then try deposits, withdrawals, transfers, balance inquiries, and transaction
-history. The SQLite database is created automatically at `data/bank.db`.
+Run the application:
 
-## 4. Run tests
-
-```bash
-python -m unittest discover -s tests -v
+```powershell
+py main.py
 ```
 
-Tests use a temporary database, so they do not modify the application's demo
-database.
+Register a customer, log in, create an account using a unique 10-digit account number, and test deposits, withdrawals, transfers, balance inquiries, and transaction history.
 
-## 5. Main design decisions
+The SQLite database is created automatically in the `data/` directory.
 
-- `validation.py` checks names, usernames, passwords, account numbers, and
-  positive monetary amounts.
-- `exceptions.py` defines meaningful application-specific exceptions.
-- `models.py` represents customers, accounts, and transactions.
-- `database.py` creates SQLite tables and manages database connections.
-- `service.py` contains business rules and parameterized SQL statements.
-- `gui.py` provides the Tkinter interface.
-- `thread_manager.py` manages background work with `ThreadPoolExecutor` and a
-  lock. The GUI uses Tkinter's `after()` to update widgets on the main thread.
-- `tests/test_cases.py` checks success and failure paths.
+## 4. Run Automated Tests
 
-## 6. Course concepts demonstrated
+Execute:
 
-### Exception handling (Chapter 2)
-The project uses `try/except` in GUI operations, custom exceptions, and
-validation functions that raise exceptions. User-facing messages are concise
-and do not reveal passwords or database internals. Database connections use
-context managers to ensure cleanup.
+```powershell
+py -m unittest discover -s tests -v
+```
 
-### Concurrency and parallelism (Chapter 3)
-Transaction-history loading is an I/O-bound task, so it runs in a background
-worker thread. The GUI remains responsive while the query runs. A lock protects
-thread-manager shutdown/submission state. SQLite write operations use
-`BEGIN IMMEDIATE` transactions to serialize money updates and avoid lost
-updates. This project uses threading for I/O work; it does not need
-multiprocessing for its small database workload.
+The tests should use a temporary database to avoid modifying the application's demonstration database.
 
-## 7. Security and correctness notes
+## 5. Main Components and Responsibilities
 
-- Passwords are stored as salted PBKDF2-HMAC-SHA256 hashes, not plain text.
-- SQL values are passed using placeholders, not string concatenation.
-- Each customer can access only their own accounts through the service layer.
+- **validation.py:** Validates customer names, usernames, passwords, account numbers, and monetary amounts.
+- **exceptions.py:** Defines custom application-specific exceptions.
+- **models.py:** Represents customers, bank accounts, and transactions.
+- **database.py:** Creates SQLite tables and manages database connections.
+- **service.py:** Implements business logic and database operations.
+- **gui.py:** Provides the graphical user interface using Tkinter.
+- **main.py:** Serves as the application's entry point.
+- **thread_manager.py:** Manages background tasks using ThreadPoolExecutor and thread synchronization.
+- **tests/test_cases.py:** Contains automated unit tests.
+- **requirements.txt:** Lists the project's external dependencies.
+
+## 6. Course Concepts Demonstrated
+
+### 6.1 Exception Handling (Chapter 2)
+
+The project demonstrates exception handling through:
+
+- try and except blocks.
+- Custom exception classes.
+- Input validation.
+- Database error handling.
+- Safe resource management using context managers.
+
+These techniques improve reliability and help prevent unexpected application crashes.
+
+### 6.2 Concurrency and Parallelism (Chapter 3)
+
+The project demonstrates concurrency through:
+
+- ThreadPoolExecutor for background tasks.
+- Thread synchronization using locks.
+- Background transaction-history loading.
+- Tkinter's after() method for safely updating GUI components from the main thread.
+- SQLite transactions to maintain data consistency.
+
+Multithreading allows the graphical interface to remain responsive while background operations are running.
+
+## 7. Security and Data Integrity
+
+The application demonstrates basic security practices:
+
+- Passwords are stored using salted PBKDF2-HMAC-SHA256 hashing.
+- SQL queries use parameterized statements to reduce SQL injection risks.
+- Customers can access only their own accounts through the service layer.
 - Deposits, withdrawals, and transfers use database transactions.
-- Amounts are validated and represented using `Decimal` in application logic.
-- Transfer destinations must exist; the source must belong to the logged-in
-  customer.
-- This is not production banking software. Production systems need professional
-  security review, audit controls, backups, regulatory compliance, and stronger
-  operational protections.
+- Monetary values are validated and represented using Decimal.
+- Account numbers must be unique.
+- Transfers validate account ownership and destination availability.
+- Insufficient funds are handled through appropriate exceptions.
 
-## 8. Suggested demonstration sequence
+> This project is an educational simulation, not production banking software. Real financial systems require professional security reviews, regulatory compliance, audit controls, and robust operational protections.
 
-1. Register a customer and log in.
-2. Create account `1234567890`.
-3. Create a second customer and a receiving account `1111111111`.
-4. Deposit 500 ETB into the first account.
+## 8. Suggested Demonstration
+
+1. Register a new customer.
+2. Log in using the registered credentials.
+3. Create a bank account.
+4. Deposit 500 ETB.
 5. Withdraw 100 ETB.
-6. Transfer 50 ETB to the receiving account.
-7. Check balances and transaction history.
-8. Demonstrate invalid amount, incorrect password, duplicate account number,
-   and insufficient funds handling.
-9. Run the unit tests.
+6. Transfer 50 ETB to another customer's account.
+7. Check account balances.
+8. View transaction history.
+9. Demonstrate invalid amounts and incorrect passwords.
+10. Demonstrate duplicate account numbers and insufficient funds.
+11. Run the automated unit tests.
+
+## 9. Conclusion
+
+The Bank Management System demonstrates practical applications of advanced Python programming concepts, including object-oriented programming, exception handling, database management, GUI development, automated testing, concurrency, and basic security practices.
+
+The project provides an educational foundation for understanding how different Python programming concepts work together in a structured software application.
+
+---
+
+**Project:** Bank Management System  
+**Language:** Python  
+**Database:** SQLite  
+**GUI Framework:** Tkinter  
+**Testing Framework:** unittest
